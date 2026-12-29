@@ -1,0 +1,32 @@
+[project]
+name = "llm-gateway"
+version = "0.1.0"
+description = "One OpenAI-style endpoint in front of several model providers"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.170",
+    "httpx>=0.29",
+    "pydantic>=2.14",
+    "pyyaml>=6.0",
+    "uvicorn>=0.58",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.4",
+    "pytest>=9.2",
+    "ruff>=0.17",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC"]

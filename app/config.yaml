@@ -1,0 +1,10 @@
+# Clients ask for a logical name ("fast"). Each name maps to an ordered list of
+# providers. Today only the first entry is used; Wednesday's fallback walks the list.
+providers:
+  ollama:
+    base_url: http://localhost:11434   # OLLAMA_BASE_URL overrides this in Docker
+
+models:
+  fast:
+    - provider: ollama
+      model: llama3.2:3b

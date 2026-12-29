@@ -1,0 +1,9 @@
+# Ollama is not here on purpose: containers on a Mac can't use the Mac's GPU.
+# Redis and PostgreSQL join on Thursday, when something needs them.
+services:
+  gateway:
+    build: .
+    ports:
+      - "127.0.0.1:8001:8000"
+    environment:
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
