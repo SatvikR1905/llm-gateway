@@ -7,3 +7,4 @@ services:
       - "127.0.0.1:8001:8000"
     environment:
       OLLAMA_BASE_URL: http://host.docker.internal:11434
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?set it in .env}

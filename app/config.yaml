@@ -3,8 +3,13 @@
 providers:
   ollama:
     base_url: http://localhost:11434   # OLLAMA_BASE_URL overrides this in Docker
+  anthropic:
+    base_url: https://api.anthropic.com # needs ANTHROPIC_API_KEY in .env
 
 models:
   fast:
     - provider: ollama
       model: llama3.2:3b
+  hosted:
+    - provider: anthropic
+      model: claude-haiku-5-5

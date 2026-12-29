@@ -3,7 +3,10 @@ import uuid
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
-# Together, these models validate incoming chat requests, format outgoing responses consistently, and prevent invalid or unexpected data from reaching the rest of the application.
+
+# Together, these models validate incoming chat requests, format outgoing responses
+# consistently, and prevent invalid or unexpected data from reaching the rest of the
+# application.
 
 
 class Message(BaseModel):
@@ -29,7 +32,7 @@ class Usage(BaseModel):
 class Choice(BaseModel):
     index: int = 0
     message: Message
-    finish_reason: Literal["stop", "length"]
+    finish_reason: Literal["stop", "length", "content_filter"]
 
 
 class ChatResponse(BaseModel):

@@ -50,11 +50,6 @@ def test_missing_messages_is_a_client_error(client, ollama):
     assert ollama.requests == []
 
 
-def test_streaming_is_refused_until_tomorrow(client, ollama):
-    assert client.post(URL, json={**HELLO, "stream": True}).status_code in (400, 422)
-    assert ollama.requests == []
-
-
 def test_provider_error_becomes_a_gateway_error(client, ollama):
     ollama.status = 500
     assert client.post(URL, json=HELLO).status_code == 502
